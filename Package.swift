@@ -13,25 +13,43 @@ let package = Package(
         .visionOS(.v1)
     ],
     products: [
+        // Umbrella: re-exporta todos los módulos.
         .library(
             name: "HardenKit",
             targets: ["HardenKit"]
         ),
+        // Módulos independientes: el consumidor puede depender solo del que necesita.
         .library(
             name: "HardenKeychain",
             targets: ["HardenKeychain"]
+        ),
+        .library(
+            name: "HardenBiometrics",
+            targets: ["HardenBiometrics"]
+        ),
+        .library(
+            name: "HardenPinning",
+            targets: ["HardenPinning"]
+        ),
+        .library(
+            name: "HardenJailbreak",
+            targets: ["HardenJailbreak"]
         )
     ],
     targets: [
         .target(
             name: "HardenKit",
             dependencies: [
-                "HardenKeychain"
+                "HardenKeychain",
+                "HardenBiometrics",
+                "HardenPinning",
+                "HardenJailbreak"
             ]
         ),
-        .target(
-            name: "HardenKeychain"
-        ),
+        .target(name: "HardenKeychain"),
+        .target(name: "HardenBiometrics"),
+        .target(name: "HardenPinning"),
+        .target(name: "HardenJailbreak"),
         .testTarget(
             name: "HardenKitTests",
             dependencies: ["HardenKit"]
@@ -39,6 +57,18 @@ let package = Package(
         .testTarget(
             name: "HardenKeychainTests",
             dependencies: ["HardenKeychain"]
+        ),
+        .testTarget(
+            name: "HardenBiometricsTests",
+            dependencies: ["HardenBiometrics"]
+        ),
+        .testTarget(
+            name: "HardenPinningTests",
+            dependencies: ["HardenPinning"]
+        ),
+        .testTarget(
+            name: "HardenJailbreakTests",
+            dependencies: ["HardenJailbreak"]
         )
     ]
 )
