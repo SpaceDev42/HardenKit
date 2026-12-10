@@ -5,22 +5,40 @@ import PackageDescription
 
 let package = Package(
     name: "HardenKit",
+    platforms: [
+        .iOS(.v15),
+        .macOS(.v12),
+        .watchOS(.v8),
+        .tvOS(.v15),
+        .visionOS(.v1)
+    ],
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
             name: "HardenKit",
             targets: ["HardenKit"]
         ),
+        .library(
+            name: "HardenKeychain",
+            targets: ["HardenKeychain"]
+        )
     ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "HardenKit"
+            name: "HardenKit",
+            dependencies: [
+                "HardenKeychain"
+            ]
+        ),
+        .target(
+            name: "HardenKeychain"
         ),
         .testTarget(
             name: "HardenKitTests",
             dependencies: ["HardenKit"]
         ),
+        .testTarget(
+            name: "HardenKeychainTests",
+            dependencies: ["HardenKeychain"]
+        )
     ]
 )
